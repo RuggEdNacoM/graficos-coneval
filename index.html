@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero de Control: 10 Años de Medición de Pobreza en México</title>
+    
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-color: #ffffff;
+            --text-primary: #2c3e50;
+            --accent-color: #2980b9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--card-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            color: var(--text-primary);
+        }
+
+        header p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-card {
+            background-color: var(--card-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        .chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 400px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+    </style>
+
+    <script type="text/javascript">
+        google.charts.load('current', {'packages':['corechart', 'bar']});
+        google.charts.setOnLoadCallback(drawDashboard);
+
+        function drawDashboard() {
+            
+            var dataLine = google.visualization.arrayToDataTable([
+                ['Año', 'Población en Pobreza (%)'],
+                ['2008', 44.4],
+                ['2010', 46.1],
+                ['2012', 45.5],
+                ['2014', 46.2],
+                ['2016', 43.6],
+                ['2018', 41.9]
+            ]);
+
+            var optionsLine = {
+                title: 'Evolución de la Pobreza Multidimensional (%)',
+                curveType: 'function',
+                legend: { position: 'bottom' },
+                colors: ['#c0392b'],
+                hAxis: { title: 'Periodo de Medición' },
+                vAxis: { title: 'Porcentaje', minValue: 35, maxValue: 50 },
+                animation: { startup: true, duration: 1000, easing: 'out' }
+            };
+
+            var chartLine = new google.visualization.LineChart(document.getElementById('chart_line'));
+            chartLine.draw(dataLine, optionsLine);
+
+            var dataPie = google.visualization.arrayToDataTable([
+                ['Condición', 'Porcentaje'],
+                ['Pobreza Moderada', 34.5],
+                ['Pobreza Extrema', 7.4],
+                ['Vulnerable por Carencias', 29.3],
+                ['Vulnerable por Ingresos', 6.9],
+                ['No Pobre ni Vulnerable', 21.9]
+            ]);
+
+            var optionsPie = {
+                title: 'Distribución y Condición de la Población (2018)',
+                pieHole: 0.4,
+                colors: ['#e67e22', '#d35400', '#f1c40f', '#34495e', '#27ae60'],
+                legend: { position: 'right', textStyle: { fontSize: 11 } }
+            };
+
+            var chartPie = new google.visualization.PieChart(document.getElementById('chart_pie'));
+            chartPie.draw(dataPie, optionsPie);
+
+            var dataColumn = google.visualization.arrayToDataTable([
+                ['Dimensión de Carencia', '2008', '2018'],
+                ['Educación', 21.9, 16.9],
+                ['Salud', 38.4, 16.2],
+                ['Seguridad Social', 65.0, 57.3],
+                ['Vivienda (Espacios)', 17.7, 11.1],
+                ['Vivienda (Servicios)', 22.9, 19.8],
+                ['Alimentación', 21.7, 20.4]
+            ]);
+
+            var optionsColumn = {
+                title: 'Comparativa de Carencias Sociales (% de Población Afectada)',
+                vAxis: { title: 'Porcentaje' },
+                hAxis: { title: 'Carencias Analizadas' },
+                colors: ['#2980b9', '#16a085'],
+                legend: { position: 'bottom' }
+            };
+
+            var chartColumn = new google.visualization.ColumnChart(document.getElementById('chart_column'));
+            chartColumn.draw(dataColumn, optionsColumn);
+
+            var dataBar = google.visualization.arrayToDataTable([
+                ['Grupo Poblacional', 'Incidencia de Pobreza (%)', { role: 'style' }],
+                ['Población Indígena', 74.9, '#8e44ad'],
+                ['Personas con Discapacidad', 58.6, '#9b59b6'],
+                ['Población Rural', 55.3, '#34495e'],
+                ['Menores de 18 Años', 49.6, '#16a085'],
+                ['Adultos Mayores', 41.1, '#f39c12']
+            ]);
+
+            var optionsBar = {
+                title: 'Pobreza por Grupos Vulnerables Identificados (2018)',
+                chartArea: { width: '50%' },
+                hAxis: { title: 'Porcentaje en Pobreza', minValue: 0 },
+                vAxis: { title: 'Grupo Social' },
+                legend: { position: 'none' }
+            };
+
+            var chartBar = new google.visualization.BarChart(document.getElementById('chart_bar'));
+            chartBar.draw(dataBar, optionsBar);
+
+            var dataCombo = google.visualization.arrayToDataTable([
+                ['Año', 'Personas en Pobreza (Millones)', 'Porcentaje Efectivo (%)'],
+                ['2008', 49.5, 44.4],
+                ['2018', 52.4, 41.9]
+            ]);
+
+            var optionsCombo = {
+                title: 'La Paradoja Demográfica: Variación Porcentual vs. Volumen Absoluto',
+                vAxis: { title: 'Eje Absoluto (Millones de Personas)' },
+                hAxis: { title: 'Comparativa Temporal' },
+                seriesType: 'bars',
+                series: { 1: { type: 'line', targetAxisIndex: 1 } },
+                vAxes: {
+                    0: { title: 'Millones de Personas' },
+                    1: { title: 'Porcentaje (%)', gridlines: { count: 0 } }
+                },
+                colors: ['#34495e', '#e74c3c'],
+                legend: { position: 'bottom' }
+            };
+
+            var chartCombo = new google.visualization.ComboChart(document.getElementById('chart_combo'));
+            chartCombo.draw(dataCombo, optionsCombo);
+        }
+
+        window.onresize = drawDashboard;
+    </script>
+</head>
+<body>
+
+    <header>
+        <h1>Panel Analítico: 10 Años de Medición de Pobreza en México (CONEVAL)</h1>
+        <p>Procesamiento y visualización interactiva de indicadores sociales y económicos del periodo 2008 - 2018</p>
+    </header>
+
+    <main class="dashboard-grid">
+        
+        <div class="chart-card">
+            <div id="chart_line" class="chart-container"></div>
+        </div>
+
+        <div class="chart-card">
+            <div id="chart_pie" class="chart-container"></div>
+        </div>
+
+        <div class="chart-card">
+            <div id="chart_column" class="chart-container"></div>
+        </div>
+
+        <div class="chart-card">
+            <div id="chart_bar" class="chart-container"></div>
+        </div>
+
+        <div class="chart-card full-width">
+            <div id="chart_combo" class="chart-container"></div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Visualización de Datos con fines académicos | Fuente Base de Datos: COMUNICADO 10 CONEVAL 2019</p>
+    </footer>
+
+</body>
+</html>
